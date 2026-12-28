@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="apng-to-svga-converter">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/animtool.zip!/" />
+      <root url="jar://$PROJECT_DIR$/test.zip!/" />
+      <root url="jar://$PROJECT_DIR$/test_demo.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

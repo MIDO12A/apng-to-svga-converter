@@ -1,0 +1,23 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Large binaries / test assets / tools (not needed for the app build)
+*.mp4
+*.svga
+*.zip
+*.tar.xz
+*.mov
+*.webm
+ffmpeg-8.1.1/
+vaptool_win_v2.0.6/
+test_demo/
+New folder/
+SVGAConverter_AE/
+temp_extract/
+test_extract/

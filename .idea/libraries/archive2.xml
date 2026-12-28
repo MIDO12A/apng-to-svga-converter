@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="archive2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/New folder/sources/node_modules/unzip/testData/uncompressed/archive.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

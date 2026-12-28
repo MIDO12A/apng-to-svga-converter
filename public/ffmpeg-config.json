@@ -1,0 +1,4 @@
+{
+  "coreURL": "/ffmpeg/ffmpeg-core.js",
+  "wasmURL": "/ffmpeg/ffmpeg-core.wasm"
+}

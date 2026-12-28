@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* KAI MORENO design tokens */
+:root {
+  --bg: #050505;
+  --graphite: #1A1A1A;
+  --chrome: #C9CDD2;
+  --fg: #EDEFF2;
+  --accent: #C6FF3D;
+  --pill-bg: #C6FF3D;
+  --pill-fg: #050505;
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Syne", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--pill-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Slim dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/*
+ * KAI MORENO skin remap: the existing light zinc/teal utilities used
+ * across every view are mapped onto the dark token palette here, so all
+ * screens (converter, galleries, studio) adopt the identity without any
+ * component logic changes. Unlayered rules win over layered utilities.
+ */
+.bg-white {
+  background-color: var(--graphite) !important;
+}
+.bg-white\/80 {
+  background-color: rgb(26 26 26 / 0.82) !important;
+}
+.bg-zinc-50 {
+  background-color: #0d0d0d !important;
+}
+.bg-zinc-100 {
+  background-color: #141414 !important;
+}
+.bg-zinc-800 {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12) !important;
+}
+.bg-teal-50 {
+  background-color: rgb(198 255 61 / 0.12) !important;
+}
+.bg-teal-500,
+.bg-teal-600 {
+  background-color: var(--pill-bg) !important;
+  color: var(--pill-fg) !important;
+}
+.hover\:bg-teal-700:hover {
+  background-color: #d9ff70 !important;
+  color: var(--pill-fg) !important;
+}
+.hover\:bg-teal-600:hover {
+  background-color: #d9ff70 !important;
+  color: var(--pill-fg) !important;
+}
+.hover\:bg-teal-100:hover {
+  background-color: rgb(198 255 61 / 0.2) !important;
+}
+.hover\:bg-zinc-100:hover,
+.hover\:bg-zinc-50:hover {
+  background-color: rgb(255 255 255 / 0.08) !important;
+}
+.text-zinc-900,
+.text-zinc-800 {
+  color: var(--fg) !important;
+}
+.text-zinc-700,
+.text-zinc-600 {
+  color: var(--chrome) !important;
+}
+.text-zinc-500,
+.text-zinc-400 {
+  color: rgb(201 205 210 / 0.72) !important;
+}
+.text-teal-500,
+.text-teal-600,
+.text-teal-700 {
+  color: var(--accent) !important;
+}
+.border-zinc-100,
+.border-zinc-200,
+.border-zinc-300 {
+  border-color: rgb(255 255 255 / 0.1) !important;
+}
+.border-teal-500,
+.border-teal-600 {
+  border-color: var(--accent) !important;
+}
+.hover\:border-teal-500:hover {
+  border-color: var(--accent) !important;
+}
+.focus\:border-teal-500:focus {
+  border-color: var(--accent) !important;
+}
+.accent-teal-500,
+.accent-teal-600 {
+  accent-color: var(--accent) !important;
+}
+
+.checkerboard {
+  background-color: #111111;
+  background-image: linear-gradient(45deg, #262626 25%, transparent 25%, transparent 75%, #262626 75%, #262626),
+                    linear-gradient(45deg, #262626 25%, #111111 25%, #111111 75%, #262626 75%, #262626);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

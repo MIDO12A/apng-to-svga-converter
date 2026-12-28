@@ -1,0 +1,6 @@
+{
+  "name": "APNG to SVGA Converter",
+  "description": "A high-performance utility to convert Animated PNG (APNG) animations to the SVGA format, including custom frame rate adjustment, frame-by-frame rendering, and pixel-perfect previews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
