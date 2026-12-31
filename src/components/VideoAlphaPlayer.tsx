@@ -334,3 +334,196 @@ export const VideoAlphaPlayer = forwardRef<VideoAlphaPlayerHandle, VideoAlphaPla
     link.href = capturedImage;
     link.click();
   };
+
+  return (
+    <div className="flex flex-col gap-4 h-full relative max-h-[55vh]">
+      <div className="relative flex-1 flex items-center justify-center p-4 overflow-hidden">
+        <div 
+          className="relative rounded-3xl border-8 border-zinc-800 bg-black shadow-2xl overflow-hidden transition-all duration-500 flex items-center justify-center group ring-4 ring-zinc-900/50"
+          style={{ 
+            aspectRatio: vapConfig?.info ? `${vapConfig.info.w}/${vapConfig.info.h}` : (layout === 'vertical' ? `${videoRef.current?.videoWidth || 1080}/${(videoRef.current?.videoHeight || 1920) / 2}` : `${(videoRef.current?.videoWidth || 1920) / 2}/${videoRef.current?.videoHeight || 1080}`),
+            maxHeight: '100%',
+            maxWidth: '100%',
+            backgroundColor: bgColor === 'transparent' ? 'transparent' : bgColor,
+            backgroundImage: bgImage ? `url(${bgImage})` : bgColor === 'transparent' ? 'conic-gradient(#333 0.25turn, #1a1a1a 0.25turn 0.5turn, #333 0.5turn 0.75turn, #1a1a1a 0.75turn)' : 'none',
+            backgroundSize: bgColor === 'transparent' ? '12px 12px' : 'cover',
+            backgroundPosition: 'center',
+          }}
+          onMouseMove={(e) => {
+            if (!isCaptureMode || isLocked) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            setCapturePos({ x, y });
+          }}
+          onTouchMove={(e) => {
+            if (!isCaptureMode || isLocked) return;
+            const t = e.touches[0];
+            if (!t) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = ((t.clientX - rect.left) / rect.width) * 100;
+            const y = ((t.clientY - rect.top) / rect.height) * 100;
+            setCapturePos({ x, y });
+          }}
+          onClick={(e) => {
+            if (!isCaptureMode) return;
+            if ((e.target as HTMLElement).closest('.capture-controls')) return;
+            setIsLocked(!isLocked);
+          }}
+        >
+          <canvas ref={canvasRef} className="w-full h-full object-contain z-10" />
+          
+          <video 
+            ref={videoRef} 
+            className="hidden" 
+            loop muted playsInline preload="auto"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+          />
+
+          {isCaptureMode && (
+            <div className={`absolute inset-0 z-40 ${isLocked ? 'pointer-events-none' : 'cursor-crosshair bg-black/20'}`}>
+              <div 
+                className={`absolute border-2 rounded-full shadow-[0_0_0_9999px_rgba(0,0,0,0.5)] pointer-events-none transition-colors ${isLocked ? 'border-green-500' : 'border-teal-600'}`}
+                style={{
+                  left: `${capturePos.x}%`,
+                  top: `${capturePos.y}%`,
+                  width: `${captureSize}%`,
+                  aspectRatio: '1/1',
+                  transform: 'translate(-50%, -50%)'
+                }}
+              >
+                <div className={`absolute -top-8 left-1/2 -translate-x-1/2 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-widest whitespace-nowrap transition-colors ${isLocked ? 'bg-green-600' : 'bg-teal-600'}`}>
+                  {isLocked ? 'تم تثبيت الموقع' : 'اسحب لتحديد المكان'}
+                </div>
+              </div>
+              
+              <div className="absolute bottom-4 sm:bottom-12 left-1/2 -translate-x-1/2 flex flex-wrap justify-center gap-2 sm:gap-4 px-2 pointer-events-auto capture-controls w-full max-w-full">
+                <button 
+                  onClick={(e) => { e.stopPropagation(); setIsCaptureMode(false); setIsLocked(false); }}
+                  className="p-3 rounded-full bg-zinc-800 text-white hover:bg-zinc-700 transition-colors border border-white/10"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+                
+                <div className="flex items-center gap-2 bg-zinc-900/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+                  <span className="text-[10px] font-bold text-zinc-400 uppercase">الحجم:</span>
+                  <input 
+                    type="range" min="5" max="80" 
+                    value={captureSize} 
+                    onChange={(e) => setCaptureSize(parseInt(e.target.value))}
+                    className="w-24 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-teal-600"
+                  />
+                </div>
+
+                {!isLocked ? (
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); setIsLocked(true); }}
+                    className="px-6 py-2 rounded-full bg-teal-600 text-white hover:bg-teal-500 transition-colors font-bold text-[11px] uppercase tracking-widest"
+                  >
+                    تثبيت المكان
+                  </button>
+                ) : (
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); handleCapture(); setIsLocked(false); }}
+                    className="px-6 py-2 rounded-full bg-green-600 text-white hover:bg-green-500 transition-colors font-bold text-[11px] uppercase tracking-widest flex items-center gap-2"
+                  >
+                    <Camera className="w-4 h-4" />
+                    تصوير الآن
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {capturedImage && !isCaptureMode && (
+            <div className="absolute bottom-4 right-4 z-30">
+              <button
+                onClick={() => setCapturedImage(null)}
+                className="p-1.5 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors backdrop-blur-sm"
+                title="إغلاق"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <img 
+                src={capturedImage} 
+                alt="Captured" 
+                className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-xl mt-2"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          onClick={() => setIsPlaying(!isPlaying)}
+          className="p-3 rounded-full bg-teal-600 text-white hover:bg-teal-500 transition-colors shadow-lg shadow-teal-500/20"
+        >
+          {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
+        </button>
+        
+        <button
+          onClick={() => { if (videoRef.current) videoRef.current.currentTime = 0; }}
+          className="p-3 rounded-full bg-zinc-800 text-white hover:bg-zinc-700 transition-colors border border-white/10"
+        >
+          <RotateCcw className="w-5 h-5" />
+        </button>
+
+        <div className="flex gap-1 p-1 bg-zinc-800/50 rounded-xl border border-white/5">
+          {(['vertical', 'horizontal', 'vap'] as const).map((l) => (
+            <button
+              key={l}
+              onClick={() => setLayout(l)}
+              className={`px-3 py-1.5 text-[10px] font-bold uppercase rounded-lg transition-colors ${layout === l ? 'bg-teal-600 text-white' : 'text-zinc-400 hover:text-white'}`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+
+        <button
+          onClick={() => setSwapChannels(!swapChannels)}
+          className={`px-3 py-1.5 text-[10px] font-bold uppercase rounded-lg transition-colors border ${swapChannels ? 'bg-teal-600 text-white border-teal-500' : 'bg-zinc-800 text-zinc-400 border-white/10 hover:text-white'}`}
+        >
+          Swap
+        </button>
+
+        <button
+          onClick={() => setFlipY(!flipY)}
+          className={`px-3 py-1.5 text-[10px] font-bold uppercase rounded-lg transition-colors border ${flipY ? 'bg-teal-600 text-white border-teal-500' : 'bg-zinc-800 text-zinc-400 border-white/10 hover:text-white'}`}
+        >
+          Flip Y
+        </button>
+
+        <button
+          onClick={() => setIsCaptureMode(true)}
+          className="p-3 rounded-full bg-zinc-800 text-white hover:bg-zinc-700 transition-colors border border-white/10"
+        >
+          <Camera className="w-5 h-5" />
+        </button>
+
+        <button
+          onClick={downloadCapture}
+          disabled={!capturedImage}
+          className="p-3 rounded-full bg-zinc-800 text-white hover:bg-zinc-700 transition-colors border border-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+          <Download className="w-5 h-5" />
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {capturedImage && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-[10px] font-mono text-teal-400 bg-teal-950/80 px-3 py-1 rounded-full border border-teal-500/30"
+          >
+            تم التقاط الصورة — اضغط التنزيل
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+});
